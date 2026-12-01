@@ -12,7 +12,6 @@ export default defineConfig({
       input: {
         main: resolve(process.cwd(), 'index.html'),
         register: resolve(process.cwd(), 'register.html'),
-        solar: resolve(process.cwd(), 'solar.html'),
       },
     },
   },

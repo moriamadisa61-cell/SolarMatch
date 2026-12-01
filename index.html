@@ -3,42 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SolarMatch helps you find suitable solar energy solutions.">
-    <link rel="stylesheet" href="/src.css">
-    <title>SolarMatch | Smart Solar Solutions</title>
+    <title>SolarMatch</title>
+    <link rel="stylesheet" href="src.css">
 </head>
 
-<body>
+<body class="splash-page">
 
-    <header>
-        <nav>
-            <h2>SolarMatch</h2>
+    <div class="splash-screen">
+        <img src="logo.png" alt="SolarMatch Logo">
+    </div>
 
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="calculator.html">Solar Calculator</a></li>
-                <li><a href="login.html">Login</a></li>
-                <li><a href="register.html">Register</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
-        <section class="hero">
-            <h1>Find the Right Solar Solution for You</h1>
-
-            <p>
-                Discover suitable solar energy solutions
-                based on your energy needs and budget.
-            </p>
-
-            <a href="calculator.html">Get Started</a>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 SolarMatch. All rights reserved.</p>
-    </footer>
+    <script>
+        setTimeout(function() {
+            window.location.href = "register.html";
+        }, 3000);
+    </script>
 
 </body>
 </html>
