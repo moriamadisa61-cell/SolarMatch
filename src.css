@@ -1,1 +1,27 @@
 @import 'tailwindcss'
+/* SolarMatch Splash Screen */
+
+.splash-page {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.splash-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.splash-screen img {
+    width: 220px;
+    height: auto;
+    object-fit: contain;
+}
