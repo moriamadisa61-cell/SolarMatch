@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SolarMatch - Customer Login</title>
+
+    <link rel="stylesheet" href="customer-login.css" />
+  </head>
+
+  <body>
+    <main class="main-container">
+      <!--BACKGROUND -->
+      <section class="left-section">
+        <!-- Background image stored in assets folder -->
+        <img
+          src="assets/solar container.jpg"
+          alt="Solar panels installed on a house"
+          class="background-image"
+        />
+
+        <div class="image-overlay"></div>
+
+        <div class="left-content">
+          <!-- SolarMatch logo image -->
+          <div class="logo">
+            <img src="assets/Solarmatch Renewable Energy Logo (1).png" alt="SolarMatch Logo" />
+          </div>
+
+          <!-- Introduction text -->
+          <div class="intro-text">
+            <span class="business-label"> For Homeowners & Businesses </span>
+
+            <h1>
+              Find the right solar<br />
+              solution for your<br />
+              home
+            </h1>
+
+            <p>Estimate your energy needs and receive quotations from verified solar installers.</p>
+          </div>
+
+          <!-- Customer registration process -->
+          <div class="steps">
+            <div class="step">
+              <div class="step-icon">☷</div>
+
+              <p>
+                Create<br />
+                account
+              </p>
+            </div>
+
+            <div class="step-arrow">⟶</div>
+
+            <div class="step">
+              <div class="step-icon">☷</div>
+
+              <p>
+                Calculate<br />
+                energy needs
+              </p>
+            </div>
+
+            <div class="step-arrow">⟶</div>
+
+            <div class="step">
+              <div class="step-icon">☷</div>
+
+              <p>
+                Compare<br />
+                installer quotes
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE -->
+      <section class="right-section">
+        <!-- TOP NAVIGATION -->
+        <header class="top-header">
+          <a href="#" class="public-entry"> Public Entry Point </a>
+
+          <a href="#" class="admin-login"> ♙ Admin Login </a>
+        </header>
+
+        <!-- LOGIN CARD -->
+        <div class="form-card">
+          <form id="customerForm">
+            <!-- ACCOUNT ROLE -->
+            <p class="section-heading">SELECT ACCOUNT ROLE</p>
+
+            <div class="role-selection">
+              <button type="button" class="role-button active" id="customerRole">♙ Customer</button>
+
+              <button type="button" class="role-button" id="installerRole">♙ Installer</button>
+            </div>
+
+            <!-- REGISTER AND LOGIN TABS -->
+            <div class="form-tabs">
+              <button type="button" class="tab" id="registerTab">Register</button>
+
+              <button type="button" class="tab active" id="loginTab">Login</button>
+            </div>
+
+            <!-- CUSTOMER REGISTRATION FIELDS -->
+            <div id="registerFields" class="hidden">
+              <div class="form-group">
+                <label for="fullName"> Full name * </label>
+
+                <input type="text" id="fullName" placeholder="e.g. Chinedu Okafor" />
+              </div>
+
+              <div class="form-group">
+                <label for="registerEmail"> Email address * </label>
+
+                <input type="email" id="registerEmail" placeholder="chinedu@example.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="phone"> Phone number / WhatsApp * </label>
+
+                <input type="tel" id="phone" placeholder="0803 123 4567" />
+              </div>
+
+              <div class="form-group">
+                <label for="state"> State / Location * </label>
+
+                <select id="state">
+                  <option value="">Select state</option>
+                  <option>Abia</option>
+                  <option>Adamawa</option>
+                  <option>Akwa Ibom</option>
+                  <option>Anambra</option>
+                  <option>Bauchi</option>
+                  <option>Bayelsa</option>
+                  <option>Benue</option>
+                  <option>Borno</option>
+                  <option>Cross River</option>
+                  <option>Delta</option>
+                  <option>Ebonyi</option>
+                  <option>Edo</option>
+                  <option>Ekiti</option>
+                  <option>Enugu</option>
+                  <option>FCT</option>
+                  <option>Imo</option>
+                  <option>Jigawa</option>
+                  <option>Kaduna</option>
+                  <option>Kano</option>
+                  <option>Katsina</option>
+                  <option>Kebbi</option>
+                  <option>Kogi</option>
+                  <option>Kwara</option>
+                  <option>Lagos</option>
+                  <option>Nasarawa</option>
+                  <option>Niger</option>
+                  <option>Ogun</option>
+                  <option>Ondo</option>
+                  <option>Osun</option>
+                  <option>Oyo</option>
+                  <option>Plateau</option>
+                  <option>Rivers</option>
+                  <option>Sokoto</option>
+                  <option>Taraba</option>
+                  <option>Yobe</option>
+                  <option>Zamfara</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="password"> Password * </label>
+
+                  <input type="password" id="password" placeholder="Min. 8 characters" minlength="8" />
+                </div>
+
+                <div class="form-group">
+                  <label for="confirmPassword"> Confirm password * </label>
+
+                  <input type="password" id="confirmPassword" placeholder="Re-enter password" />
+                </div>
+              </div>
+
+              <div class="terms">
+                <input type="checkbox" id="terms" />
+
+                <label for="terms">
+                  I agree to the
+                  <a href="#">Terms of Service</a>
+                  and
+                  <a href="#">Privacy Policy</a>
+                </label>
+              </div>
+            </div>
+
+            <!-- CUSTOMER LOGIN FIELDS -->
+            <div id="loginFields">
+              <div class="form-group">
+                <label for="loginEmail"> Email address * </label>
+
+                <input type="email" id="loginEmail" placeholder="chinedu@example.com" required />
+              </div>
+
+              <div class="form-group">
+                <label for="loginPassword"> Password * </label>
+
+                <input type="password" id="loginPassword" placeholder="Min. 8 characters" required />
+              </div>
+
+              <!-- REMEMBER ME AND FORGOT PASSWORD -->
+              <div class="login-options">
+                <label class="remember-me">
+                  <input type="checkbox" id="rememberMe" />
+
+                  Remember me
+                </label>
+
+                <a href="#" id="forgotPassword"> Forgot password? </a>
+              </div>
+            </div>
+
+            <!-- MAIN BUTTON -->
+            <button type="submit" class="submit-button" id="submitButton">
+              <span id="buttonText"> Login as Customer Account </span>
+
+              <span class="button-arrow">→</span>
+            </button>
+
+            <!-- GOOGLE LOGIN -->
+            <p class="divider-text">or continue with</p>
+
+            <button type="button" class="google-button">
+              <span id="googleText"> Continue with Google as Customer </span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- External JavaScript -->
+    <script src="customer-login.js"></script>
+  </body>
+</html>

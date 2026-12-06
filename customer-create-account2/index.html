@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarMatch | Customer Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <!-- LEFT SIDE -->
+        <section class="left-section">
+
+            <!-- BACKGROUND -->
+            <img src="assets/solar container.jpg"
+                 alt="Solar panel background"
+                 class="background-image">
+
+            <div class="overlay"></div>
+
+            <div class="left-content">
+
+                <!-- SOLARM LOGO -->
+                <div class="logo">
+                    <img src="assets/Solarmatch Renewable Energy Logo (1).png"
+                         alt="SolarMatch Logo">
+                </div>
+
+
+                <!-- INTRODUCTION -->
+                <div class="hero-text">
+
+                    <h1>
+                        Find the right solar solution for your home
+                    </h1>
+
+                    <p>
+                        Estimate your energy needs and receive quotations
+                        from verified solar installers.
+                    </p>
+
+                </div>
+
+
+                <!-- PROCESS STEPS -->
+                <div class="process-steps">
+
+                    <div class="step">
+
+                        <div class="step-circle">01</div>
+
+                        <p>Create account</p>
+
+                    </div>
+
+                    <span class="arrow">⟶</span>
+
+                    <div class="step">
+
+                        <div class="step-circle">02</div>
+
+                        <p>Calculate energy needs</p>
+
+                    </div>
+
+                    <span class="arrow">⟶</span>
+
+                    <div class="step">
+
+                        <div class="step-circle">03</div>
+
+                        <p>Compare installer quotes</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE -->
+        <section class="right-section">
+
+            <div class="form-wrapper">
+
+                <!-- FORM HEADING -->
+                <div class="form-heading">
+
+                    <h2>Create account</h2>
+
+                    <p>Create your account in seconds.</p>
+
+                </div>
+
+
+                <!-- SIGN IN AND REGISTER TABS -->
+                <div class="account-tabs">
+
+                    <button type="button" id="signInTab">
+                        Sign in
+                    </button>
+
+                    <button type="button"
+                            id="createTab"
+                            class="active">
+                        Create account
+                    </button>
+
+                </div>
+
+
+                <!-- ACCOUNT ROLE -->
+                <div class="role-section">
+
+                    <label>Select account role</label>
+
+                    <div class="role-switch">
+
+                        <button type="button"
+                                class="role-btn active"
+                                data-role="Customer">
+                            Customer
+                        </button>
+
+                        <button type="button"
+                                class="role-btn"
+                                data-role="Installer">
+                            Installer
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CUSTOMER REGISTRATION FORM -->
+                <form id="registerForm">
+
+                    <div class="form-group">
+
+                        <label for="fullName">Full name</label>
+
+                        <input type="text"
+                               id="fullName"
+                               placeholder="Enter your full name"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">Email address</label>
+
+                        <input type="email"
+                               id="email"
+                               placeholder="your@gmail.com"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="phone">Phone number</label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   placeholder="0801 123 4567"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="state">State/ location</label>
+
+                            <select id="state" required>
+
+                                <option value="">Select state</option>
+                                <option value="Abia">Abia</option>
+                                <option value="Adamawa">Adamawa</option>
+                                <option value="Akwa Ibom">Akwa Ibom</option>
+                                <option value="Anambra">Anambra</option>
+                                <option value="Bauchi">Bauchi</option>
+                                <option value="Bayelsa">Bayelsa</option>
+                                <option value="Benue">Benue</option>
+                                <option value="Borno">Borno</option>
+                                <option value="Cross River">Cross River</option>
+                                <option value="Delta">Delta</option>
+                                <option value="Ebonyi">Ebonyi</option>
+                                <option value="Edo">Edo</option>
+                                <option value="Ekiti">Ekiti</option>
+                                <option value="Enugu">Enugu</option>
+                                <option value="FCT">FCT Abuja</option>
+                                <option value="Gombe">Gombe</option>
+                                <option value="Imo">Imo</option>
+                                <option value="Jigawa">Jigawa</option>
+                                <option value="Kaduna">Kaduna</option>
+                                <option value="Kano">Kano</option>
+                                <option value="Katsina">Katsina</option>
+                                <option value="Kebbi">Kebbi</option>
+                                <option value="Kogi">Kogi</option>
+                                <option value="Kwara">Kwara</option>
+                                <option value="Lagos">Lagos</option>
+                                <option value="Nasarawa">Nasarawa</option>
+                                <option value="Niger">Niger</option>
+                                <option value="Ogun">Ogun</option>
+                                <option value="Ondo">Ondo</option>
+                                <option value="Osun">Osun</option>
+                                <option value="Oyo">Oyo</option>
+                                <option value="Plateau">Plateau</option>
+                                <option value="Rivers">Rivers</option>
+                                <option value="Sokoto">Sokoto</option>
+                                <option value="Taraba">Taraba</option>
+                                <option value="Yobe">Yobe</option>
+                                <option value="Zamfara">Zamfara</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="password">Password</label>
+
+                            <input type="password"
+                                   id="password"
+                                   placeholder="Min 8 characters"
+                                   minlength="8"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="confirmPassword">
+                                Confirm Password
+                            </label>
+
+                            <input type="password"
+                                   id="confirmPassword"
+                                   placeholder="Re-enter password"
+                                   minlength="8"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <p id="formMessage" class="message"></p>
+
+
+                    <!-- CREATE ACCOUNT BUTTON -->
+                    <button type="submit" class="main-button">
+                        Create Customer Account <span>→</span>
+                    </button>
+
+
+                    <div class="divider">
+                        <span>or continue with</span>
+                    </div>
+
+
+                    <!-- GOOGLE BUTTON -->
+                    <button type="button" class="google-button">
+                        Continue with Google as Customer
+                    </button>
+
+                </form>
+
+
+                <!-- SIGN IN FORM -->
+                <form id="loginForm" class="hidden">
+
+                    <div class="form-group">
+
+                        <label for="loginEmail">Email address</label>
+
+                        <input type="email"
+                               id="loginEmail"
+                               placeholder="Enter your email"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="loginPassword">Password</label>
+
+                        <input type="password"
+                               id="loginPassword"
+                               placeholder="Enter your password"
+                               required>
+
+                    </div>
+
+
+                    <p id="loginMessage" class="message"></p>
+
+
+                    <button type="submit" class="main-button">
+                        Sign in as Customer
+                    </button>
+
+
+                    <div class="divider">
+                        <span>or continue with</span>
+                    </div>
+
+
+                    <button type="button" class="google-button">
+                        Continue with Google
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

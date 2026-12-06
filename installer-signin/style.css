@@ -1,0 +1,423 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f7f9fc;
+  color: #172033;
+}
+
+.main-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* LEFT SIDE */
+
+.left-side {
+  width: 50%;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: #18202b;
+}
+
+.background-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+}
+
+.image-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65));
+}
+
+.left-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 30px 15%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* LOGO */
+
+.logo img {
+  width: 230px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* HERO TEXT */
+
+.hero-text {
+  margin-top: 125px;
+  max-width: 480px;
+  color: white;
+}
+
+.business-tag {
+  display: inline-block;
+  background-color: #e4efff;
+  color: #193b79;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 20px;
+  margin-bottom: 27px;
+}
+
+.hero-text h1 {
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.hero-text p {
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 450px;
+}
+
+/* PROCESS STEPS */
+
+.process-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 450px;
+  margin-top: 125px;
+}
+
+.step {
+  text-align: center;
+  color: white;
+  font-size: 12px;
+}
+
+.step-icon {
+  background-color: #a7baff;
+  color: #193c83;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin: 0 auto 10px;
+}
+
+.step p {
+  line-height: 1.5;
+}
+
+.arrow {
+  color: #c6d3ff;
+  font-size: 30px;
+  margin-top: -25px;
+}
+
+/* RIGHT SIDE */
+
+.right-side {
+  width: 50%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 100px 35px 40px;
+}
+
+/* TOP NAVIGATION */
+
+.top-navigation {
+  position: absolute;
+  top: 48px;
+  right: 10%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.top-navigation a {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.public-link {
+  border: 1px solid #d1d9e2;
+  color: #45546a;
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+
+.admin-link {
+  color: #1e3c79;
+}
+
+/* LOGIN CARD */
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: white;
+  border: 1px solid #d0d8e1;
+  border-radius: 13px;
+  padding: 25px 24px;
+}
+
+/* ACCOUNT ROLE */
+
+.role-section {
+  margin-bottom: 22px;
+}
+
+.role-section > label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #465365;
+}
+
+.role-options {
+  display: flex;
+  background-color: #f0f3f7;
+  border: 1px solid #d0d9e3;
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.role-btn {
+  width: 50%;
+  padding: 12px 5px;
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #536174;
+  cursor: pointer;
+}
+
+.role-btn.active {
+  background-color: white;
+  color: #1b3672;
+  border: 1px solid #d0d9e3;
+}
+
+/* TABS */
+
+.tabs {
+  display: flex;
+  border-bottom: 2px solid #d7dce3;
+  margin-bottom: 38px;
+}
+
+.tab {
+  width: 50%;
+  padding: 12px;
+  background: none;
+  border: none;
+  color: #465365;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: #1d397b;
+  border-bottom: 2px solid #1d397b;
+  margin-bottom: -2px;
+}
+
+/* FORM */
+
+.form-group {
+  margin-bottom: 21px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #cbd4df;
+  border-radius: 9px;
+  outline: none;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.form-group input:focus {
+  border-color: #24458c;
+}
+
+.form-group input::placeholder {
+  color: #8591a0;
+}
+
+/* FORM OPTIONS */
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-top: -2px;
+  margin-bottom: 49px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #444;
+}
+
+.remember input {
+  width: 15px;
+  height: 15px;
+}
+
+.form-options a {
+  color: #28457d;
+  text-decoration: none;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn {
+  width: 100%;
+  height: 47px;
+  background-color: #f6a000;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #171717;
+}
+
+.login-btn span {
+  font-size: 20px;
+  margin-left: 8px;
+}
+
+.login-btn:hover {
+  background-color: #e99500;
+}
+
+/* DIVIDER */
+
+.divider-text {
+  text-align: center;
+  margin: 17px 0;
+  font-size: 13px;
+  color: #222;
+}
+
+/* GOOGLE BUTTON */
+
+.google-btn {
+  width: 100%;
+  height: 47px;
+  background-color: white;
+  border: 1px solid #999;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.google-btn:hover {
+  background-color: #f5f6f8;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .left-side {
+    width: 45%;
+  }
+
+  .right-side {
+    width: 55%;
+  }
+
+  .left-content {
+    padding: 25px 8%;
+  }
+
+  .hero-text h1 {
+    font-size: 32px;
+  }
+
+  .process-steps {
+    margin-top: 80px;
+  }
+}
+
+@media (max-width: 650px) {
+  .main-container {
+    flex-direction: column;
+  }
+
+  .left-side {
+    width: 100%;
+    min-height: 580px;
+  }
+
+  .left-content {
+    min-height: 580px;
+    padding: 25px;
+  }
+
+  .hero-text {
+    margin-top: 90px;
+  }
+
+  .hero-text h1 {
+    font-size: 32px;
+  }
+
+  .process-steps {
+    margin-top: 65px;
+  }
+
+  .right-side {
+    width: 100%;
+    min-height: 750px;
+    padding: 100px 20px 40px;
+  }
+
+  .top-navigation {
+    top: 30px;
+    right: 20px;
+  }
+
+  .login-card {
+    max-width: 440px;
+  }
+}

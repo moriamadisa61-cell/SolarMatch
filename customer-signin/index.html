@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolarMatch | Customer Login</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <!-- LEFT SIDE -->
+      <section class="left-section">
+        <img src="assets/solar container.jpg" alt="Solar panel background" class="background-image" />
+
+        <div class="overlay"></div>
+
+        <div class="left-content">
+          <!-- LOGO -->
+          <div class="logo">
+            <img src="assets/Solarmatch Renewable Energy Logo (1).png" alt="SolarMatch Logo" />
+          </div>
+
+          <!-- INTRODUCTION -->
+          <div class="hero-text">
+            <h1>Find the right solar solution for your home</h1>
+
+            <p>Estimate your energy needs and receive quotations from verified solar installers.</p>
+          </div>
+
+          <!-- PROCESS STEPS -->
+          <div class="process-steps">
+            <div class="step">
+              <div class="step-circle"></div>
+              <p>Create account</p>
+            </div>
+
+            <span class="arrow">⟶</span>
+
+            <div class="step">
+              <div class="step-circle"></div>
+              <p>Calculate energy needs</p>
+            </div>
+
+            <span class="arrow">⟶</span>
+
+            <div class="step">
+              <div class="step-circle"></div>
+              <p>Compare installer quotes</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE -->
+      <section class="right-section">
+        <div class="form-wrapper">
+          <!-- FORM HEADING -->
+          <div class="form-heading">
+            <h2>Hello again!</h2>
+
+            <p>Sign in to carry on with SolarMatch.</p>
+          </div>
+
+          <!-- SIGN IN AND REGISTER TABS -->
+          <div class="account-tabs">
+            <button type="button" id="signInTab" class="active">Sign in</button>
+
+            <button type="button" id="registerTab">Create account</button>
+          </div>
+
+          <!-- ACCOUNT ROLE -->
+          <div class="role-section">
+            <label>Select account role</label>
+
+            <div class="role-switch">
+              <button type="button" class="role-btn active" data-role="Customer">Customer</button>
+
+              <button type="button" class="role-btn" data-role="Installer">Installer</button>
+            </div>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="email">Email address</label>
+
+              <input type="email" id="email" placeholder="your@gmail.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+
+              <input type="password" id="password" placeholder="Enter your password" required />
+            </div>
+
+            <!-- REMEMBER PASSWORD -->
+            <div class="form-options">
+              <label class="remember-me">
+                <input type="checkbox" id="rememberMe" />
+
+                <span>Remember me</span>
+              </label>
+
+              <a href="#" id="forgotPassword"> Forgot password? </a>
+            </div>
+
+            <p id="loginMessage" class="message"></p>
+
+            <!-- LOGIN BUTTON -->
+            <button type="submit" class="main-button">Sign in as customer</button>
+
+            <div class="divider">
+              <span>or continue with</span>
+            </div>
+
+            <!-- GOOGLE BUTTON -->
+            <button type="button" class="google-button">Continue with Google as customer</button>
+          </form>
+
+          <!-- REGISTRATION FORM -->
+          <form id="registerForm" class="hidden">
+            <div class="form-group">
+              <label for="fullName">Full name</label>
+
+              <input type="text" id="fullName" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="registerEmail">Email address</label>
+
+              <input type="email" id="registerEmail" placeholder="your@gmail.com" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone number</label>
+
+                <input type="tel" id="phone" placeholder="0801 123 4567" required />
+              </div>
+
+              <div class="form-group">
+                <label for="state">State / Location</label>
+
+                <select id="state" required>
+                  <option value="">Select state</option>
+                  <option>Lagos</option>
+                  <option>Abuja</option>
+                  <option>Rivers</option>
+                  <option>Oyo</option>
+                  <option>Enugu</option>
+                  <option>Delta</option>
+                  <option>Kano</option>
+                  <option>Ogun</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="newPassword">Password</label>
+
+                <input
+                  type="password"
+                  id="newPassword"
+                  placeholder="Min. 8 characters"
+                  minlength="8"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword"> Confirm password </label>
+
+                <input type="password" id="confirmPassword" placeholder="Confirm password" required />
+              </div>
+            </div>
+
+            <p id="registerMessage" class="message"></p>
+
+            <button type="submit" class="main-button">Create Customer Account</button>
+
+            <div class="divider">
+              <span>or continue with</span>
+            </div>
+
+            <button type="button" class="google-button">Continue with Google as customer</button>
+
+            <div class="terms">
+              <input type="checkbox" id="terms" required />
+
+              <label for="terms"> I agree to the Terms of Service and Privacy Policy </label>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

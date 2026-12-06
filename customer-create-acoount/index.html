@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolarMatch - Create Account</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-container">
+      <!-- LEFT SIDE -->
+      <section class="hero-section">
+        <!-- Background-->
+        <img src="assets/solar container.jpg" alt="Solar panels on a rooftop" class="hero-background" />
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <!-- Logo-->
+          <div class="logo">
+            <img src="assets/Solarmatch Renewable Energy Logo (1).png" alt="SolarMatch Logo" />
+          </div>
+
+          <div class="hero-text">
+            <span class="tagline">For Homeowners</span>
+
+            <h1>Find the right solar solution for your home</h1>
+
+            <p>Estimate your energy needs and receive quotations from verified solar installers.</p>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-icon">▤</div>
+              <span>Create<br />account</span>
+            </div>
+
+            <div class="step-arrow">⟶</div>
+
+            <div class="step">
+              <div class="step-icon">▤</div>
+              <span>Calculate<br />energy needs</span>
+            </div>
+
+            <div class="step-arrow">⟶</div>
+
+            <div class="step">
+              <div class="step-icon">▤</div>
+              <span>Compare<br />installer quotes</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE -->
+      <section class="form-section">
+        <a href="#" class="admin-login"> ♙ &nbsp; Admin Login </a>
+
+        <div class="form-card">
+          <label class="section-label">SELECT ACCOUNT ROLE</label>
+
+          <!-- Account role -->
+          <div class="role-selector">
+            <button type="button" class="role-btn active" data-role="Customer">♙ &nbsp; Customer</button>
+
+            <button type="button" class="role-btn" data-role="Installer">♧ &nbsp; Installer</button>
+          </div>
+
+          <!-- Register and login tabs -->
+          <div class="tabs">
+            <button type="button" class="tab active" id="registerTab">Register</button>
+
+            <button type="button" class="tab" id="loginTab">Login</button>
+          </div>
+
+          <!-- Registration form -->
+          <form id="registerForm">
+            <div class="form-group full-width">
+              <label for="fullName">Full name *</label>
+              <input type="text" id="fullName" placeholder="e.g. Chinedu Okafor" required />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="email">Email address *</label>
+              <input type="email" id="email" placeholder="chinedu@example.com" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone number *</label>
+                <input type="tel" id="phone" placeholder="0803 123 4567" required />
+              </div>
+
+              <div class="form-group">
+                <label for="state">State / Location *</label>
+
+                <select id="state" required>
+                  <option value="">Select state</option>
+                  <option>Abia</option>
+                  <option>Adamawa</option>
+                  <option>Akwa Ibom</option>
+                  <option>Anambra</option>
+                  <option>Bauchi</option>
+                  <option>Bayelsa</option>
+                  <option>Benue</option>
+                  <option>Borno</option>
+                  <option>Cross River</option>
+                  <option>Delta</option>
+                  <option>Ebonyi</option>
+                  <option>Edo</option>
+                  <option>Ekiti</option>
+                  <option>Enugu</option>
+                  <option>FCT Abuja</option>
+                  <option>Gombe</option>
+                  <option>Imo</option>
+                  <option>Jigawa</option>
+                  <option>Kaduna</option>
+                  <option>Kano</option>
+                  <option>Katsina</option>
+                  <option>Kebbi</option>
+                  <option>Kogi</option>
+                  <option>Kwara</option>
+                  <option>Lagos</option>
+                  <option>Nasarawa</option>
+                  <option>Niger</option>
+                  <option>Ogun</option>
+                  <option>Ondo</option>
+                  <option>Osun</option>
+                  <option>Oyo</option>
+                  <option>Plateau</option>
+                  <option>Rivers</option>
+                  <option>Sokoto</option>
+                  <option>Taraba</option>
+                  <option>Yobe</option>
+                  <option>Zamfara</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="password">Password *</label>
+                <input type="password" id="password" placeholder="Min. 8 characters" minlength="8" required />
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword">Confirm password *</label>
+                <input type="password" id="confirmPassword" placeholder="Re-enter password" required />
+              </div>
+            </div>
+
+            <p id="formMessage" class="form-message"></p>
+
+            <button type="submit" class="submit-btn">Create Customer Account <span>→</span></button>
+
+            <div class="or-divider">
+              <span>or continue with</span>
+            </div>
+
+            <button type="button" class="google-btn">Continue with Google as Customer</button>
+
+            <div class="terms">
+              <input type="checkbox" id="terms" required />
+
+              <label for="terms">
+                I agree to the
+                <a href="#">Terms of Service</a>
+                and
+                <a href="#">Privacy Policy</a>
+              </label>
+            </div>
+          </form>
+
+          <!-- Login form -->
+          <form id="loginForm" class="hidden">
+            <div class="form-group full-width">
+              <label for="loginEmail">Email address *</label>
+              <input type="email" id="loginEmail" placeholder="Enter your email" required />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="loginPassword">Password *</label>
+              <input type="password" id="loginPassword" placeholder="Enter your password" required />
+            </div>
+
+            <p id="loginMessage" class="form-message"></p>
+
+            <button type="submit" class="submit-btn">Login to Your Account <span>→</span></button>
+
+            <div class="or-divider">
+              <span>or continue with</span>
+            </div>
+
+            <button type="button" class="google-btn">Continue with Google</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

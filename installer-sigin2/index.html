@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolarMatch | Installer Sign In</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <!-- LEFT SECTION -->
+      <section class="left-section">
+        <!-- BACKGROUND -->
+        <img src="assets/solar container.jpg" alt="Solar panel installation" class="background-image" />
+
+        <div class="overlay"></div>
+
+        <div class="left-content">
+          <!-- LOGO -->
+          <div class="logo">
+            <img src="assets/Solarmatch Renewable Energy Logo (1).png" alt="SolarMatch Logo" />
+          </div>
+
+          <!-- INTRODUCTION -->
+          <div class="hero-text">
+            <h1>Grow your solar installation business with SolarMatch</h1>
+
+            <p>
+              Connect with customers seeking solar installation, receive quote requests and submit quotations.
+            </p>
+          </div>
+
+          <!-- PROCESS STEPS -->
+          <div class="process-steps">
+            <div class="step">
+              <div class="step-circle">01</div>
+              <p>Create account</p>
+            </div>
+
+            <span class="arrow">⟶</span>
+
+            <div class="step">
+              <div class="step-circle">02</div>
+              <p>Receive quote requests</p>
+            </div>
+
+            <span class="arrow">⟶</span>
+
+            <div class="step">
+              <div class="step-circle">03</div>
+              <p>Submit quotations</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SECTION -->
+      <section class="right-section">
+        <div class="form-wrapper">
+          <!-- FORM HEADING -->
+          <div class="form-heading">
+            <h2>Hello again!</h2>
+
+            <p>Sign in to carry on with SolarMatch.</p>
+          </div>
+
+          <!-- ACCOUNT TABS -->
+          <div class="account-tabs">
+            <button type="button" id="signInTab" class="active">Sign in</button>
+
+            <button type="button" id="createTab">Create account</button>
+          </div>
+
+          <!-- ACCOUNT ROLE -->
+          <div class="role-section">
+            <label>Select account role</label>
+
+            <div class="role-switch">
+              <button type="button" class="role-btn" data-role="Customer">Customer</button>
+
+              <button type="button" class="role-btn active" data-role="Installer">Installer</button>
+            </div>
+          </div>
+
+          <!-- SIGN IN FORM -->
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="email">Email address</label>
+
+              <input type="email" id="email" placeholder="Enter your email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+
+              <input type="password" id="password" placeholder="Enter your password" required />
+            </div>
+
+            <!-- REMEMBER AND FORGOT PASSWORD -->
+            <div class="form-options">
+              <label class="remember-me">
+                <input type="checkbox" id="rememberMe" />
+
+                <span>Remember me</span>
+              </label>
+
+              <a href="#" id="forgotPassword"> Forgot password? </a>
+            </div>
+
+            <p id="loginMessage" class="message"></p>
+
+            <!-- SIGN IN BUTTON -->
+            <button type="submit" class="main-button">Sign in as Installer</button>
+
+            <div class="divider">
+              <span>or continue with</span>
+            </div>
+
+            <!-- GOOGLE SIGN IN -->
+            <button type="button" class="google-button">Continue with Google as Installer</button>
+          </form>
+
+          <!-- REGISTRATION FORM -->
+          <form id="registerForm" class="hidden">
+            <div class="form-group">
+              <label for="fullName">Full name</label>
+
+              <input type="text" id="fullName" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="businessName">Business name</label>
+
+              <input type="text" id="businessName" placeholder="Enter your business name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="businessEmail">Business email</label>
+
+              <input type="email" id="businessEmail" placeholder="Enter your business email" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone number</label>
+
+                <input type="tel" id="phone" placeholder="0801 123 4567" required />
+              </div>
+
+              <div class="form-group">
+                <label for="newPassword">Password</label>
+
+                <input
+                  type="password"
+                  id="newPassword"
+                  placeholder="Min 8 characters"
+                  minlength="8"
+                  required
+                />
+              </div>
+            </div>
+
+            <p id="registerMessage" class="message"></p>
+
+            <button type="submit" class="main-button">Create Installer Account</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

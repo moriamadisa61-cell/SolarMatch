@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolarMatch - Installer Registration</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="main-container">
+      <!-- LEFT SIDE: BACKGROUND  -->
+      <section class="left-section">
+        <img src="assets/solar container.jpg" alt="Solar panel installation" class="background-image" />
+
+        <div class="image-overlay"></div>
+
+        <div class="left-content">
+          <div class="logo">
+            <img src="assets/Solarmatch Renewable Energy Logo (1).png" alt="SolarMatch Logo" />
+          </div>
+
+          <div class="intro-text">
+            <span class="business-label">For Businesses</span>
+
+            <h1>
+              Grow your solar<br />
+              installation business<br />
+              with SolarMatch
+            </h1>
+
+            <p>
+              Connect with customers seeking solar installation, receive quote requests and submit quotations.
+            </p>
+          </div>
+
+          <!-- Registration process -->
+          <div class="steps">
+            <div class="step">
+              <div class="step-icon">☷</div>
+              <p>Create<br />account</p>
+            </div>
+
+            <div class="step-arrow">⟶</div>
+
+            <div class="step">
+              <div class="step-icon">☷</div>
+              <p>Verify your<br />business</p>
+            </div>
+
+            <div class="step-arrow">⟶</div>
+
+            <div class="step">
+              <div class="step-icon">☷</div>
+              <p>Receive<br />customer leads</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE: REGISTRATION FORM -->
+      <section class="right-section">
+        <!-- Top navigation -->
+        <header class="top-header">
+          <a href="#" class="public-entry">Public Entry Point</a>
+
+          <a href="#" class="admin-login"> ♙ Admin Login </a>
+        </header>
+
+        <!-- Registration Card -->
+        <div class="form-card">
+          <form id="accountForm">
+            <p class="section-heading">SELECT ACCOUNT ROLE</p>
+
+            <!-- Account role selection -->
+            <div class="role-selection">
+              <button type="button" class="role-button" id="customerRole">♙ Customer</button>
+
+              <button type="button" class="role-button active" id="installerRole">♙ Installer</button>
+            </div>
+
+            <!-- Register and Login tabs -->
+            <div class="form-tabs">
+              <button type="button" class="tab active" id="registerTab">Register</button>
+
+              <button type="button" class="tab" id="loginTab">Login</button>
+            </div>
+
+            <!-- Registration fields -->
+            <div id="registerFields">
+              <div class="form-group">
+                <label for="fullName">Full name *</label>
+
+                <input type="text" id="fullName" placeholder="e.g. Chinedu Okafor" required />
+              </div>
+
+              <div class="form-group">
+                <label for="businessName">Business name *</label>
+
+                <input type="text" id="businessName" placeholder="e.g. Chinedu Okafor" required />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Business mail *</label>
+
+                <input type="email" id="email" placeholder="chinedu@example.com" required />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="phone"> Phone number/ whatsapp * </label>
+
+                  <input type="tel" id="phone" placeholder="0803 123 4567" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="state">State / Location *</label>
+
+                  <select id="state" required>
+                    <option value="">Select state</option>
+                    <option>Abia</option>
+                    <option>Adamawa</option>
+                    <option>Akwa Ibom</option>
+                    <option>Anambra</option>
+                    <option>Bauchi</option>
+                    <option>Bayelsa</option>
+                    <option>Benue</option>
+                    <option>Borno</option>
+                    <option>Cross River</option>
+                    <option>Delta</option>
+                    <option>Ebonyi</option>
+                    <option>Edo</option>
+                    <option>Ekiti</option>
+                    <option>Enugu</option>
+                    <option>FCT</option>
+                    <option>Imo</option>
+                    <option>Jigawa</option>
+                    <option>Kaduna</option>
+                    <option>Kano</option>
+                    <option>Katsina</option>
+                    <option>Kebbi</option>
+                    <option>Kogi</option>
+                    <option>Kwara</option>
+                    <option>Lagos</option>
+                    <option>Nasarawa</option>
+                    <option>Niger</option>
+                    <option>Ogun</option>
+                    <option>Ondo</option>
+                    <option>Osun</option>
+                    <option>Oyo</option>
+                    <option>Plateau</option>
+                    <option>Rivers</option>
+                    <option>Sokoto</option>
+                    <option>Taraba</option>
+                    <option>Yobe</option>
+                    <option>Zamfara</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="password">Password *</label>
+
+                  <input
+                    type="password"
+                    id="password"
+                    placeholder="Min. 8 characters"
+                    minlength="8"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="confirmPassword"> Confirm password * </label>
+
+                  <input type="password" id="confirmPassword" placeholder="Re-enter password" required />
+                </div>
+              </div>
+            </div>
+
+            <!-- Login fields -->
+            <div id="loginFields" class="hidden">
+              <div class="form-group">
+                <label for="loginEmail">Email address *</label>
+
+                <input type="email" id="loginEmail" placeholder="Enter your email" />
+              </div>
+
+              <div class="form-group">
+                <label for="loginPassword">Password *</label>
+
+                <input type="password" id="loginPassword" placeholder="Enter your password" />
+              </div>
+            </div>
+
+            <!-- Main submit button -->
+            <button type="submit" class="submit-button" id="submitButton">
+              <span id="buttonText">Create Installer Account</span>
+
+              <span class="button-arrow">→</span>
+            </button>
+
+            <p class="divider-text">or continue with</p>
+
+            <!-- Google button -->
+            <button type="button" class="google-button">Continue with Google as Installer</button>
+
+            <!-- Terms and conditions -->
+            <div class="terms">
+              <input type="checkbox" id="terms" required />
+
+              <label for="terms">
+                I agree to the
+                <a href="#">Terms of Service</a>
+                and
+                <a href="#">Privacy Policy</a>
+              </label>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
