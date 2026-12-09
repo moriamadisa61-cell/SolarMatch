@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarMatch - Solar Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#">☀ Solar<span>Match</span></a>
+    <p>Calculate the solar energy your home needs</p>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">SOLAR ENERGY ESTIMATOR</p>
+      <h1>Calculate your solar needs</h1>
+      <p>Add the electrical appliances you use at home. We will estimate your daily energy use and suggest a starting solar panel capacity.</p>
+    </section>
+
+    <section class="calculator">
+      <h2>Your household appliances</h2>
+      <p class="hint">Enter the power rating, quantity and hours of use for each appliance.</p>
+      <div class="column-headings">
+        <span>Appliance</span><span>Power (W)</span><span>Quantity</span><span>Hours/day</span><span></span>
+      </div>
+      <div id="applianceList">
+        <div class="appliance-row">
+          <input class="appliance-name" type="text" value="Television" placeholder="Appliance">
+          <input class="appliance-watts" type="number" min="1" value="100" placeholder="Watts">
+          <input class="appliance-quantity" type="number" min="1" value="1" placeholder="Qty">
+          <input class="appliance-hours" type="number" min="0" max="24" step="0.5" value="5" placeholder="Hours">
+          <button class="remove-button" type="button" disabled aria-label="Remove row">×</button>
+        </div>
+      </div>
+      <button id="addAppliance" class="add-button" type="button">+ Add another appliance</button>
+      <div class="actions">
+        <button id="calculateButton" class="calculate-button" type="button">Calculate my energy needs →</button>
+        <button id="resetButton" class="reset-button" type="button">Reset</button>
+      </div>
+      <p id="errorMessage" class="error" aria-live="polite"></p>
+    </section>
+
+    <section id="results" class="results hidden">
+      <p class="eyebrow">YOUR ESTIMATED RESULTS</p>
+      <h2>Your solar energy estimate</h2>
+      <p class="hint">These figures are a starting guide. Ask a qualified installer to confirm your final system design.</p>
+      <div class="result-grid">
+        <article class="result-card"><p>Daily energy use</p><h3 id="dailyEnergy">0 kWh</h3><small>Energy used in one day</small></article>
+        <article class="result-card"><p>Monthly energy use</p><h3 id="monthlyEnergy">0 kWh</h3><small>Estimated over 30 days</small></article>
+        <article class="result-card"><p>Estimated peak load</p><h3 id="peakLoad">0 W</h3><small>All listed appliances running together</small></article>
+        <article class="result-card highlight"><p>Suggested solar panel capacity</p><h3 id="panelSize">0 kW</h3><small>Approximate starting capacity</small></article>
+      </div>
+      <div class="recommendation">
+        <h3>What this means</h3>
+        <p id="recommendationText"></p>
+        <p class="note">This estimate assumes 5 effective sunlight hours per day and 25% system losses. Real results depend on location, shading, roof direction, weather, battery choice and appliance starting power.</p>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 SolarMatch. Helping you find the right solar solution.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
