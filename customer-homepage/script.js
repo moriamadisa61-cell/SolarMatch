@@ -12,12 +12,7 @@ profileBtn.addEventListener("click", function () {
   alert("Customer profile will be available here.");
 });
 
-// Calculate solar needs
-calculateBtn.addEventListener("click", function (event) {
-  event.preventDefault();
 
-  alert("Your solar energy calculator will open here.");
-});
 
 // See how quotations work
 quotationsBtn.addEventListener("click", function (event) {
