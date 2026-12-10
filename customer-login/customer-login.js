@@ -133,7 +133,9 @@ customerForm.addEventListener("submit", async function (event) {
     const fullName = document.getElementById("fullName").value.trim();
     const email = document.getElementById("registerEmail").value.trim();
     const phone = document.getElementById("phone").value.trim();
-    const location = document.getElementById("state").value;
+    const state = document.getElementById("state").value.trim();
+const lga = document.getElementById("lga").value.trim();
+const location = `${state} / ${lga}`;
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
