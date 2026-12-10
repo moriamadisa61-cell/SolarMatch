@@ -1,3 +1,5 @@
+import { api, endpoints, setToken, setUser, goToDashboard } from "../api.js";
+
 // Account role buttons
 const roleButtons = document.querySelectorAll(".role-btn");
 
@@ -71,67 +73,99 @@ signInTab.addEventListener("click", function () {
 });
 
 // CREATE ACCOUNT
-registerForm.addEventListener("submit", function (event) {
+registerForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const location = document.getElementById("state").value;
   const password = document.getElementById("password").value;
-
   const confirmPassword = document.getElementById("confirmPassword").value;
+
+  // The API expects the role in lowercase ("customer" / "installer").
+  const role = selectedRole.toLowerCase();
 
   formMessage.classList.remove("success");
 
   // Check password length
   if (password.length < 8) {
     formMessage.textContent = "Password must contain at least 8 characters.";
-
     return;
   }
 
   // Confirm password
   if (password !== confirmPassword) {
     formMessage.textContent = "Passwords do not match. Please try again.";
-
     return;
   }
 
-  // Display success message
-  formMessage.textContent = `${selectedRole} registration details validated successfully!`;
+  const registerButton = registerForm.querySelector(".main-button");
+  registerButton.disabled = true;
 
-  formMessage.classList.add("success");
+  try {
+    await api(endpoints.users.register, {
+      method: "POST",
+      auth: false,
+      body: { fullName, email, phone, location, password, confirmPassword, role },
+    });
 
-  // Display submitted information in console
-  console.log({
-    fullName: document.getElementById("fullName").value,
+    formMessage.textContent = `${selectedRole} account created successfully! Please sign in.`;
+    formMessage.classList.add("success");
 
-    email: document.getElementById("email").value,
-
-    phone: document.getElementById("phone").value,
-
-    state: document.getElementById("state").value,
-
-    role: selectedRole,
-  });
+    // Move to the sign-in tab and prefill the email.
+    signInTab.click();
+    document.getElementById("loginEmail").value = email;
+  } catch (err) {
+    // 409 => email already registered; other codes carry their own message.
+    formMessage.textContent = err.message || "Registration failed. Please try again.";
+  } finally {
+    registerButton.disabled = false;
+  }
 });
 
 // SIGN IN
-loginForm.addEventListener("submit", function (event) {
+loginForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
-  const email = document.getElementById("loginEmail").value;
-
+  const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
+  const role = selectedRole.toLowerCase();
 
   loginMessage.classList.remove("success");
 
   if (!email || !password) {
     loginMessage.textContent = "Please enter your email and password.";
-
     return;
   }
 
-  loginMessage.textContent = "Login details validated. Connect your backend to continue.";
+  const loginButton = loginForm.querySelector(".main-button");
+  loginButton.disabled = true;
 
-  loginMessage.classList.add("success");
+  try {
+    const res = await api(endpoints.users.login, {
+      method: "POST",
+      auth: false,
+      body: { email, password, role },
+    });
+
+    // Login response: data.token + data.user
+    const token = res?.data?.token;
+    const user = res?.data?.user;
+    if (token) setToken(token);
+    if (user) setUser(user);
+
+    loginMessage.textContent = `Welcome back! Signed in as ${selectedRole}.`;
+    loginMessage.classList.add("success");
+
+    // Land on the dashboard that matches the account's role.
+    goToDashboard(user);
+  } catch (err) {
+    // 401 => wrong credentials; 403 => not allowed (e.g. unverified).
+    loginMessage.textContent = err.message || "Login failed. Please check your details.";
+  } finally {
+    loginButton.disabled = false;
+  }
 });
 
 // GOOGLE AUTHENTICATION PLACEHOLDER

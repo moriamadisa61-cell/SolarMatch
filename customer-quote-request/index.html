@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolarMatch | Request Quotes</title>
+    <link rel="stylesheet" href="../brand.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/customer-homepage/"><img src="../logo.png" alt="SolarMatch" /></a>
+      <nav class="topnav">
+        <a href="/customer-homepage/">Home</a>
+        <a href="/customer-calculator/">Solar Calculator</a>
+        <a href="/customer-dashboard/">My Dashboard</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="user-chip"><span class="user-avatar" aria-hidden="true"></span><span id="userName">Account</span></span>
+        <button type="button" id="logoutBtn" class="link-btn">Log Out</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <!-- No profile attached -->
+      <section id="noProfile" class="panel hidden">
+        <h2>No energy profile to attach</h2>
+        <p class="subtitle">Run the Solar Calculator first to estimate your energy demand, then request quotes from the results screen.</p>
+        <a class="btn-primary" href="/customer-calculator/">Go to Solar Calculator</a>
+      </section>
+
+      <!-- Request form -->
+      <div id="requestView" class="q-grid hidden">
+        <div class="q-main panel">
+          <p class="eyebrow">QUOTATION REQUEST</p>
+          <h1>Request Quotes from Verified Installers</h1>
+          <p class="subtitle">Review your energy demand profile and confirm your contact details. Verified installers will propose equipment and pricing based on these requirements.</p>
+
+          <div class="field">
+            <label for="timeline">Preferred installation timeline *</label>
+            <select id="timeline"></select>
+          </div>
+
+          <div class="field">
+            <label for="whatsapp">WhatsApp phone number *</label>
+            <input type="text" id="whatsapp" placeholder="0803 123 4567" />
+            <small class="field-hint">Shared with an installer only after you accept their quotation in your dashboard.</small>
+          </div>
+
+          <div class="field">
+            <label for="notes">Additional property or installation notes (optional)</label>
+            <textarea id="notes" rows="3" placeholder="e.g. Concrete roof access available, inverter can be mounted in utility room."></textarea>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="consent" />
+            <span>I confirm my energy demand profile is accurate and consent to verified SolarMatch installers reviewing my property details to prepare quotations.</span>
+          </label>
+
+          <p class="form-error hidden" id="reqError"></p>
+
+          <div class="q-actions">
+            <a class="btn-secondary" href="/customer-calculator/">← Back to Results</a>
+            <button type="button" class="btn-primary" id="submitRequest">Submit Quote Request ▸</button>
+          </div>
+        </div>
+
+        <aside class="q-side panel">
+          <div class="side-head">
+            <strong>Attached Energy Profile</strong>
+            <a class="link-btn" href="/customer-calculator/">Edit</a>
+          </div>
+          <div class="demand-chip">
+            <span class="stat-label">Est. Daily Demand</span>
+            <div><span id="sideDemand">—</span> kWh/day</div>
+          </div>
+          <div id="sideDetails" class="side-details"></div>
+        </aside>
+      </div>
+
+      <!-- Confirmation -->
+      <section id="confirmView" class="panel confirm hidden">
+        <div class="confirm-icon">✓</div>
+        <span class="badge badge-green">Request Submitted</span>
+        <h1>Your quote request is live for verified installers</h1>
+        <p class="subtitle">Reference <strong id="confirmRef">—</strong> has been sent to admin-verified solar installers serving your area.</p>
+        <div class="confirm-steps">
+          <div><strong>1. Installers Review</strong><p>Verified installers review your energy demand and property details.</p></div>
+          <div><strong>2. Compare Offers</strong><p>Incoming quotations appear in your Customer Dashboard for comparison.</p></div>
+          <div><strong>3. WhatsApp Handoff</strong><p>Accept a quote to connect directly with your installer via WhatsApp.</p></div>
+        </div>
+        <div class="q-actions center">
+          <a class="btn-primary" href="/customer-dashboard/">Go to My Dashboard →</a>
+          <a class="btn-secondary" href="/customer-homepage/">Return to Customer Home</a>
+        </div>
+      </section>
+
+      <div id="busy" class="busy hidden"><div class="busy-box">Submitting your request…</div></div>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

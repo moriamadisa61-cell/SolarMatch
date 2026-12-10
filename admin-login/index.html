@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolarMatch | Admin Sign In</title>
+    <link rel="stylesheet" href="../brand.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="admin-login-body">
+    <header class="topbar">
+      <a class="brand" href="/customer-homepage/"><img src="../logo.png" alt="SolarMatch" /></a>
+      <a class="link-btn" href="/customer-homepage/" style="margin-left:auto;">Return to Public Portal</a>
+    </header>
+
+    <main class="login-stage">
+      <form class="login-card" id="adminForm">
+        <span class="hero-pill">Restricted Access</span>
+        <h1>Admin Sign In</h1>
+        <p class="subtitle">Sign in with your authorised SolarMatch administrator credentials to review installer verification applications.</p>
+
+        <div class="field">
+          <label for="email">Admin email *</label>
+          <input type="email" id="email" placeholder="admin@solarmatch.ng" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="password">Password *</label>
+          <input type="password" id="password" placeholder="Enter admin password" autocomplete="current-password" required />
+        </div>
+
+        <p class="form-error hidden" id="loginError"></p>
+
+        <button type="submit" class="btn-primary full" id="loginBtn">Sign In to Admin Portal →</button>
+      </form>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

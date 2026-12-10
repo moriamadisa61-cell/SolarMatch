@@ -1,0 +1,65 @@
+/* Installer quotation form — builds on ../brand.css */
+
+.back-link { display: inline-block; color: var(--navy); text-decoration: none; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+.back-link:hover { text-decoration: underline; }
+
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--navy); margin-bottom: 8px; }
+
+.q-grid { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 22px; align-items: start; }
+.q-main h1 { font-size: 26px; color: var(--ink); margin-bottom: 8px; }
+
+.field { margin-top: 18px; }
+.field > label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 14px; color: var(--ink); background: #fff; font-family: inherit;
+}
+.field input, .field select { height: 46px; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(30,58,95,0.12);
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+/* Equipment rows */
+.equip-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 90px 36px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.equip-row select, .equip-row input {
+  height: 42px; padding: 0 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 13px; background: #fff; width: 100%;
+}
+.equip-remove { background: none; border: none; color: #b91c1c; cursor: pointer; font-size: 18px; }
+
+.total-line { margin-top: 18px; font-size: 15px; color: var(--muted); }
+.total-line strong { color: var(--navy); font-size: 20px; font-family: "Courier New", monospace; }
+
+.q-actions { display: flex; justify-content: space-between; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
+.form-error { margin-top: 14px; color: #b91c1c; font-size: 13px; }
+
+.q-side strong { color: var(--ink); font-size: 15px; }
+.demand-chip { background: var(--blue-soft); border: 1px solid #dbe3f4; border-radius: var(--radius-sm); padding: 14px 16px; margin: 12px 0 14px; }
+.demand-chip .stat-label { color: var(--muted); }
+.demand-chip > div { font-size: 16px; color: var(--muted); margin-top: 4px; }
+.demand-chip #reqDemand { font-size: 28px; font-weight: 800; color: var(--navy); }
+.side-details .sd-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13px; }
+.side-details .sd-row span:first-child { color: var(--muted); }
+.side-details .sd-row span:last-child { color: var(--ink); font-weight: 600; text-align: right; }
+
+.confirm { max-width: 640px; margin: 0 auto; text-align: center; }
+.confirm h1 { font-size: 24px; color: var(--ink); margin: 14px 0 8px; }
+.confirm .subtitle { margin: 0 auto 18px; }
+.confirm-icon { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; background: var(--green-soft); color: var(--green-ink); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; }
+
+.busy { position: fixed; inset: 0; background: rgba(15,23,42,0.35); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.busy-box { background: #fff; padding: 20px 28px; border-radius: var(--radius); font-weight: 600; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .q-grid { grid-template-columns: 1fr; }
+  .q-side { order: -1; }
+  .field-row { grid-template-columns: 1fr; }
+  .equip-row { grid-template-columns: 1fr 1fr; }
+}

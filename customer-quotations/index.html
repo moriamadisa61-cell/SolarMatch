@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolarMatch | Compare Quotations</title>
+    <link rel="stylesheet" href="../brand.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/customer-homepage/"><img src="../logo.png" alt="SolarMatch" /></a>
+      <nav class="topnav">
+        <a href="/customer-homepage/">Home</a>
+        <a href="/customer-calculator/">Solar Calculator</a>
+        <a href="/customer-dashboard/">My Dashboard</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="user-chip"><span class="user-avatar" aria-hidden="true"></span><span id="userName">Account</span></span>
+        <button type="button" id="logoutBtn" class="link-btn">Log Out</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <a class="back-link" href="/customer-dashboard/">← Back to My Dashboard</a>
+      <h1>Compare Installer Quotations</h1>
+      <p class="subtitle" id="requestMeta">Loading request…</p>
+
+      <section id="loadingState" class="panel muted-panel">Loading quotations…</section>
+      <section id="errorState" class="panel error-panel hidden"></section>
+
+      <section id="emptyState" class="panel hidden">
+        <h2>No quotations yet</h2>
+        <p class="subtitle">Verified installers are still reviewing your request. Incoming quotations will appear here for you to compare.</p>
+        <a class="btn-secondary" href="/customer-dashboard/">Back to Dashboard</a>
+      </section>
+
+      <div id="acceptedBanner" class="panel accepted-banner hidden"></div>
+
+      <div id="tableWrap" class="table-wrap hidden">
+        <table class="compare-table" id="compareTable"></table>
+      </div>
+    </main>
+
+    <div id="busy" class="busy hidden"><div class="busy-box">Working…</div></div>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

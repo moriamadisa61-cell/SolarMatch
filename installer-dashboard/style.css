@@ -1,0 +1,12 @@
+/* Installer dashboard — page-specific tweaks.
+   Most styling comes from the shared ../brand.css. */
+
+.appliance-line {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.verify-actions {
+  margin-top: 14px;
+}
