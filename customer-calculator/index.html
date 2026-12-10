@@ -1,65 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SolarMatch - Solar Calculator</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="header">
-    <a class="logo" href="#">☀ Solar<span>Match</span></a>
-    <p>Calculate the solar energy your home needs</p>
-  </header>
-
-  <main class="container">
-    <section class="intro">
-      <p class="eyebrow">SOLAR ENERGY ESTIMATOR</p>
-      <h1>Calculate your solar needs</h1>
-      <p>Add the electrical appliances you use at home. We will estimate your daily energy use and suggest a starting solar panel capacity.</p>
-    </section>
-
-    <section class="calculator">
-      <h2>Your household appliances</h2>
-      <p class="hint">Enter the power rating, quantity and hours of use for each appliance.</p>
-      <div class="column-headings">
-        <span>Appliance</span><span>Power (W)</span><span>Quantity</span><span>Hours/day</span><span></span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolarMatch | Solar Calculator</title>
+    <link rel="stylesheet" href="../brand.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="topbar">
+      <a class="brand" href="/customer-homepage/">
+        <img src="../logo.png" alt="SolarMatch" />
+      </a>
+      <nav class="topnav">
+        <a href="/customer-homepage/">Home</a>
+        <a href="/customer-calculator/" class="active">Solar Calculator</a>
+        <a href="/customer-dashboard/">My Dashboard</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="user-chip">
+          <span class="user-avatar" aria-hidden="true"></span>
+          <span id="userName">Account</span>
+        </span>
+        <button type="button" id="logoutBtn" class="link-btn">Log Out</button>
       </div>
-      <div id="applianceList">
-        <div class="appliance-row">
-          <input class="appliance-name" type="text" value="Television" placeholder="Appliance">
-          <input class="appliance-watts" type="number" min="1" value="100" placeholder="Watts">
-          <input class="appliance-quantity" type="number" min="1" value="1" placeholder="Qty">
-          <input class="appliance-hours" type="number" min="0" max="24" step="0.5" value="5" placeholder="Hours">
-          <button class="remove-button" type="button" disabled aria-label="Remove row">×</button>
+    </header>
+
+    <main class="page calc-page">
+      <!-- STEPPER -->
+      <ol class="stepper" id="stepper">
+        <li data-step="1" class="step current">
+          <span class="step-dot">1</span>
+          <span class="step-text"><strong>Home Details</strong><small>Property &amp; location</small></span>
+        </li>
+        <li data-step="2" class="step">
+          <span class="step-dot">2</span>
+          <span class="step-text"><strong>Appliances</strong><small>Items &amp; quantities</small></span>
+        </li>
+        <li data-step="3" class="step">
+          <span class="step-dot">3</span>
+          <span class="step-text"><strong>Usage Hours</strong><small>Daily run time</small></span>
+        </li>
+      </ol>
+
+      <div class="calc-grid">
+        <div class="calc-main">
+          <!-- ================= STEP 1 ================= -->
+          <section id="step1" class="calc-card">
+            <p class="eyebrow">STEP 1 OF 3</p>
+            <h1>Tell us about your property</h1>
+            <p class="subtitle">
+              This helps installers understand your building type and service location when
+              preparing quotations.
+            </p>
+
+            <div class="field">
+              <label>Property use *</label>
+              <div class="choice-row">
+                <label class="choice-card">
+                  <input type="radio" name="propertyUse" value="residential" checked />
+                  <span><strong>Residential</strong><small>Home, flat, duplex, or family residence</small></span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="propertyUse" value="commercial" />
+                  <span><strong>Commercial</strong><small>Office, shop, clinic, or small business</small></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Residential-only -->
+            <div class="field" data-use="residential">
+              <label for="residentialPropertyType">Property type *</label>
+              <select id="residentialPropertyType"></select>
+              <small class="field-hint">Helps installers plan cable routing and mounting options.</small>
+            </div>
+
+            <!-- Commercial-only -->
+            <div class="field hidden" data-use="commercial">
+              <label for="commercialFacilityType">Facility type *</label>
+              <select id="commercialFacilityType"></select>
+            </div>
+            <div class="field hidden" data-use="commercial">
+              <label for="operatingScheduleCode">Operating schedule *</label>
+              <select id="operatingScheduleCode"></select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="stateCode">State *</label>
+                <select id="stateCode"></select>
+              </div>
+              <div class="field">
+                <label for="cityArea">City / Area *</label>
+                <input type="text" id="cityArea" placeholder="e.g. Lekki Phase 1" />
+              </div>
+            </div>
+
+            <p class="form-error hidden" id="step1Error"></p>
+
+            <div class="calc-actions">
+              <a class="btn-secondary" href="/customer-homepage/">Cancel</a>
+              <button type="button" class="btn-primary" id="toStep2">Continue to Appliances →</button>
+            </div>
+          </section>
+
+          <!-- ================= STEP 2 ================= -->
+          <section id="step2" class="calc-card hidden">
+            <p class="eyebrow">STEP 2 OF 3</p>
+            <h1>Choose your appliances</h1>
+            <p class="subtitle">
+              Add the appliances you want to run on solar and set how many of each you have.
+            </p>
+
+            <div class="field">
+              <label for="appliancePicker">Add an appliance</label>
+              <div class="picker-row">
+                <select id="appliancePicker"><option value="">Loading catalog…</option></select>
+                <button type="button" class="btn-secondary" id="addApplianceBtn">Add</button>
+              </div>
+              <small class="field-hint" id="catalogHint"></small>
+            </div>
+
+            <div id="selectedList" class="selected-list"></div>
+            <p class="form-error hidden" id="step2Error"></p>
+
+            <div class="calc-actions">
+              <button type="button" class="btn-secondary" id="backTo1">← Back</button>
+              <button type="button" class="btn-primary" id="toStep3">Continue to Usage →</button>
+            </div>
+          </section>
+
+          <!-- ================= STEP 3 ================= -->
+          <section id="step3" class="calc-card hidden">
+            <p class="eyebrow">STEP 3 OF 3</p>
+            <h1>Set daily usage hours</h1>
+            <p class="subtitle">
+              Enter how many hours per day you plan to run each appliance on solar power
+              (between 0.5 and 24 hours/day).
+            </p>
+
+            <div class="usage-head">
+              <span>Appliance</span><span>Quantity</span><span>Daily usage</span>
+            </div>
+            <div id="usageList" class="usage-list"></div>
+            <p class="form-error hidden" id="step3Error"></p>
+
+            <div class="calc-actions">
+              <button type="button" class="btn-secondary" id="backTo2">← Back to Appliances</button>
+              <button type="button" class="btn-primary" id="calculateBtn">View Energy Demand Results →</button>
+            </div>
+          </section>
+
+          <!-- ================= RESULTS ================= -->
+          <section id="results" class="calc-card hidden">
+            <span class="hero-pill">Energy Demand Estimate</span>
+            <h1>Your Estimated Daily Energy Demand</h1>
+            <p class="subtitle">
+              Share this energy profile with verified installers to receive tailored solar
+              equipment proposals and quotations.
+            </p>
+
+            <div class="demand-box">
+              <span class="stat-label">Total Daily Energy Demand</span>
+              <div class="demand-value"><span id="demandKwh">—</span> kWh / day</div>
+              <div class="demand-range" id="demandRange"></div>
+              <p class="field-hint">
+                Energy demand only. Installers will propose inverter size, battery capacity,
+                panel count, and pricing.
+              </p>
+            </div>
+
+            <div class="calc-actions">
+              <button type="button" class="btn-primary" id="getQuotesBtn">Get Quotes from Verified Installers →</button>
+              <button type="button" class="btn-secondary" id="editInputsBtn">✎ Edit My Inputs</button>
+            </div>
+
+            <h2 class="section-title">Appliance Energy Breakdown</h2>
+            <div class="usage-head breakdown-head">
+              <span>Appliance</span><span>Qty</span><span>Daily hours</span><span>Est. demand</span>
+            </div>
+            <div id="breakdownList" class="usage-list"></div>
+
+            <div class="submitted-property" id="submittedProperty"></div>
+          </section>
         </div>
-      </div>
-      <button id="addAppliance" class="add-button" type="button">+ Add another appliance</button>
-      <div class="actions">
-        <button id="calculateButton" class="calculate-button" type="button">Calculate my energy needs →</button>
-        <button id="resetButton" class="reset-button" type="button">Reset</button>
-      </div>
-      <p id="errorMessage" class="error" aria-live="polite"></p>
-    </section>
 
-    <section id="results" class="results hidden">
-      <p class="eyebrow">YOUR ESTIMATED RESULTS</p>
-      <h2>Your solar energy estimate</h2>
-      <p class="hint">These figures are a starting guide. Ask a qualified installer to confirm your final system design.</p>
-      <div class="result-grid">
-        <article class="result-card"><p>Daily energy use</p><h3 id="dailyEnergy">0 kWh</h3><small>Energy used in one day</small></article>
-        <article class="result-card"><p>Monthly energy use</p><h3 id="monthlyEnergy">0 kWh</h3><small>Estimated over 30 days</small></article>
-        <article class="result-card"><p>Estimated peak load</p><h3 id="peakLoad">0 W</h3><small>All listed appliances running together</small></article>
-        <article class="result-card highlight"><p>Suggested solar panel capacity</p><h3 id="panelSize">0 kW</h3><small>Approximate starting capacity</small></article>
+        <!-- SIDEBAR -->
+        <aside class="calc-side">
+          <div class="side-card">
+            <strong>ⓘ Energy demand only</strong>
+            <p>
+              This calculator estimates your daily energy demand. It does not recommend
+              inverter sizes, battery capacities, panel counts, or prices—verified installers
+              propose equipment in their quotations.
+            </p>
+          </div>
+        </aside>
       </div>
-      <div class="recommendation">
-        <h3>What this means</h3>
-        <p id="recommendationText"></p>
-        <p class="note">This estimate assumes 5 effective sunlight hours per day and 25% system losses. Real results depend on location, shading, roof direction, weather, battery choice and appliance starting power.</p>
-      </div>
-    </section>
-  </main>
-  <footer>© 2026 SolarMatch. Helping you find the right solar solution.</footer>
-  <script type="module" src="./script.js"></script>
-</body>
+
+      <!-- Full-page busy overlay during the API sequence -->
+      <div id="busy" class="busy hidden"><div class="busy-box">Calculating your energy demand…</div></div>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+  </body>
 </html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolarMatch | Admin — Review Application</title>
+    <link rel="stylesheet" href="../brand.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/admin-dashboard/"><img src="../logo.png" alt="SolarMatch" /></a>
+      <nav class="topnav"><a href="/admin-dashboard/" class="active">Installer Verifications</a></nav>
+      <div class="topbar-right">
+        <span class="user-chip"><span class="user-avatar" aria-hidden="true"></span><span id="adminName">Admin Reviewer</span></span>
+        <button type="button" id="logoutBtn" class="link-btn">Log Out</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <a class="back-link" href="/admin-dashboard/">← Back to Applications</a>
+
+      <section id="loadingState" class="panel muted-panel">Loading application…</section>
+      <section id="errorState" class="panel error-panel hidden"></section>
+
+      <div id="reviewView" class="hidden">
+        <div class="review-title">
+          <div>
+            <h1 id="reviewTitle">Review Application</h1>
+            <p class="app-id" id="appId"></p>
+          </div>
+          <span class="badge" id="statusBadge">—</span>
+        </div>
+
+        <div class="review-grid">
+          <div class="review-left">
+            <div class="panel">
+              <strong class="block-title">Installer Business Details</strong>
+              <div id="bizDetails" class="detail-grid"></div>
+            </div>
+
+            <div class="panel">
+              <strong class="block-title">Applicant Account</strong>
+              <div id="applicantDetails" class="detail-grid"></div>
+            </div>
+
+            <div class="panel">
+              <strong class="block-title">Submitted Document Evidence</strong>
+              <div id="docList" class="doc-list"></div>
+            </div>
+
+            <div class="panel hidden" id="historyPanel">
+              <strong class="block-title">Review History</strong>
+              <div id="historyList" class="history-list"></div>
+            </div>
+          </div>
+
+          <aside class="review-right">
+            <div class="panel">
+              <strong class="block-title">Verification Decision</strong>
+              <div id="decisionBox">
+                <button type="button" class="btn-primary full" id="approveBtn">✓ Approve Application</button>
+                <label class="reason-label" for="rejectReason">Rejection reason (required if rejecting)</label>
+                <textarea id="rejectReason" rows="3" placeholder="Explain what the installer must fix or re-upload before resubmitting."></textarea>
+                <button type="button" class="btn-reject full" id="rejectBtn">✕ Reject Application</button>
+                <p class="form-error hidden" id="decisionError"></p>
+              </div>
+              <div id="decisionDone" class="decision-done hidden"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <div id="busy" class="busy hidden"><div class="busy-box">Saving decision…</div></div>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

@@ -51,19 +51,61 @@ body {
   color: #777777;
 }
 
-/* PROFILE BUTTON */
+/* PROFILE / USER CHIP */
 
-.profile button {
-  width: 35px;
-  height: 35px;
-  background: #dddddd;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
-.profile button:hover {
-  background: #bdbdbd;
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.user-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1e3a5f;
+  flex: none;
+}
+
+.logout-btn {
+  background: transparent;
+  border: none;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 4px;
+}
+
+.logout-btn:hover {
+  color: #0f172a;
+  text-decoration: underline;
+}
+
+/* HERO PILL */
+
+.hero-pill {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  background: #eef2ff;
+  color: #1e3a5f;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 /* HERO SECTION */

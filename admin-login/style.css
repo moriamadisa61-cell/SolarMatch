@@ -1,0 +1,44 @@
+/* Admin login — builds on ../brand.css */
+
+.login-stage {
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background:
+    linear-gradient(180deg, rgba(15, 36, 64, 0.82), rgba(30, 58, 95, 0.88)),
+    radial-gradient(circle at 30% 20%, #2b4a74, #0f2440);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 34px 32px;
+  box-shadow: 0 24px 60px rgba(8, 20, 38, 0.35);
+}
+
+.login-card h1 { font-size: 26px; color: var(--ink); margin: 12px 0 8px; }
+
+.field { margin-top: 16px; }
+.field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.field input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--ink);
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+}
+
+.btn-primary.full { width: 100%; margin-top: 22px; }
+
+.form-error { margin-top: 14px; color: #b91c1c; font-size: 13px; }

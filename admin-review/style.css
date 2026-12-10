@@ -1,0 +1,75 @@
+/* Admin review — builds on ../brand.css */
+
+.back-link { display: inline-block; color: var(--navy); text-decoration: none; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+.back-link:hover { text-decoration: underline; }
+
+.review-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.review-title h1 { font-size: 26px; color: var(--ink); }
+.app-id { font-family: "Courier New", monospace; font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+.review-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.review-left { display: flex; flex-direction: column; gap: 18px; }
+
+.block-title { display: block; font-size: 16px; color: var(--ink); margin-bottom: 14px; }
+
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.detail-grid .d-label { font-size: 12px; color: var(--muted); }
+.detail-grid .d-value { font-size: 14px; color: var(--ink); font-weight: 600; margin-top: 2px; word-break: break-word; }
+
+.doc-list { display: flex; flex-direction: column; gap: 10px; }
+.doc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.doc-row .doc-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+.doc-row .doc-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.inspect-btn {
+  display: inline-flex; align-items: center; height: 38px; padding: 0 16px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: #fff; color: var(--navy); font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.inspect-btn:hover { background: #f8fafc; }
+
+.history-list { display: flex; flex-direction: column; gap: 10px; }
+.history-row { font-size: 13px; color: var(--text); border-left: 3px solid var(--border); padding-left: 12px; }
+.history-row .h-when { color: var(--muted); font-size: 12px; }
+
+/* Decision card */
+.btn-primary.full, .btn-reject.full { width: 100%; }
+.btn-reject {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 20px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  background: #fff; color: #b91c1c; border: 1px solid #fecaca;
+}
+.btn-reject:hover { background: #fef2f2; }
+
+.reason-label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin: 18px 0 8px; }
+#rejectReason {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 14px; font-family: inherit; margin-bottom: 14px;
+}
+#rejectReason:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(30,58,95,0.12); }
+
+.form-error { margin-top: 12px; color: #b91c1c; font-size: 13px; }
+.decision-done { font-size: 14px; color: var(--ink); line-height: 1.5; }
+.decision-done .badge { margin-bottom: 10px; }
+
+.busy { position: fixed; inset: 0; background: rgba(15,23,42,0.35); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.busy-box { background: #fff; padding: 20px 28px; border-radius: var(--radius); font-weight: 600; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .review-grid { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
+}

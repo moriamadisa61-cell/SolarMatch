@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolarMatch | Propose Quotation</title>
+    <link rel="stylesheet" href="../brand.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/installer-dashboard/"><img src="../logo.png" alt="SolarMatch" /></a>
+      <nav class="topnav"><a href="/installer-dashboard/" class="active">Dashboard</a></nav>
+      <div class="topbar-right">
+        <span class="user-chip"><span class="user-avatar" aria-hidden="true"></span><span id="businessName">Account</span></span>
+        <button type="button" id="logoutBtn" class="link-btn">Log Out</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <a class="back-link" href="/installer-dashboard/">← Back to Dashboard</a>
+
+      <section id="loadingState" class="panel muted-panel">Loading request…</section>
+      <section id="errorState" class="panel error-panel hidden"></section>
+
+      <div id="quoteView" class="q-grid hidden">
+        <div class="q-main panel">
+          <p class="eyebrow">PROPOSE QUOTATION</p>
+          <h1>Propose Equipment &amp; Quote</h1>
+          <p class="subtitle">Build a quotation for this customer's energy demand. Amounts are in Naira; totals are shared with the customer for comparison.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="systemArchitecture">System architecture *</label>
+              <select id="systemArchitecture"></select>
+            </div>
+            <div class="field">
+              <label for="installationTimeline">Installation timeline *</label>
+              <input type="text" id="installationTimeline" placeholder="e.g. 2–3 weeks" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="equipmentSubtotal">Equipment subtotal (₦) *</label>
+              <input type="number" id="equipmentSubtotal" min="0" step="1" placeholder="4500000" />
+            </div>
+            <div class="field">
+              <label for="installationSubtotal">Installation subtotal (₦) *</label>
+              <input type="number" id="installationSubtotal" min="0" step="1" placeholder="1200000" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="warrantySummary">Warranty summary *</label>
+            <input type="text" id="warrantySummary" placeholder="e.g. 5-year inverter, 10-year panels, 2-year workmanship" />
+          </div>
+
+          <div class="field">
+            <label for="customerNotes">Notes to customer (optional)</label>
+            <textarea id="customerNotes" rows="2" placeholder="Anything the customer should know about this proposal."></textarea>
+          </div>
+
+          <h2 class="section-title">Equipment line items</h2>
+          <div id="equipmentList"></div>
+          <button type="button" class="btn-secondary" id="addEquipment">+ Add equipment item</button>
+
+          <div class="total-line">Total quoted price: <strong id="totalPreview">₦0</strong></div>
+          <p class="form-error hidden" id="quoteError"></p>
+
+          <div class="q-actions">
+            <a class="btn-secondary" href="/installer-dashboard/">Cancel</a>
+            <button type="button" class="btn-primary" id="submitQuote">Submit Quotation ▸</button>
+          </div>
+        </div>
+
+        <aside class="q-side panel">
+          <strong>Customer requirements</strong>
+          <div class="demand-chip">
+            <span class="stat-label">Est. Daily Demand</span>
+            <div><span id="reqDemand">—</span> kWh/day</div>
+          </div>
+          <div id="reqDetails" class="side-details"></div>
+        </aside>
+      </div>
+
+      <section id="successView" class="panel confirm hidden">
+        <div class="confirm-icon">✓</div>
+        <span class="badge badge-green">Quotation Submitted</span>
+        <h1>Your quotation has been sent</h1>
+        <p class="subtitle">The customer can now compare your proposal. If they accept, you'll get their contact details for WhatsApp handoff.</p>
+        <a class="btn-primary" href="/installer-dashboard/">Back to Dashboard →</a>
+      </section>
+    </main>
+
+    <div id="busy" class="busy hidden"><div class="busy-box">Submitting quotation…</div></div>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

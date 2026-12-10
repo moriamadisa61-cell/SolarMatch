@@ -1,0 +1,25 @@
+/* Customer dashboard — page-specific tweaks.
+   Most styling comes from the shared ../brand.css. */
+
+.quote-count {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.item-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.cancel-link {
+  background: none;
+  border: none;
+  color: #b91c1c;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+.cancel-link:hover { text-decoration: underline; }
+.cancel-link:disabled { opacity: 0.5; cursor: default; }

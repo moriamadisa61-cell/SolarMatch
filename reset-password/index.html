@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolarMatch | Reset Password</title>
+    <link rel="stylesheet" href="../brand.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/customer-homepage/"><img src="../logo.png" alt="SolarMatch" /></a>
+    </header>
+
+    <main class="reset-stage">
+      <form class="reset-card" id="resetForm">
+        <span class="hero-pill">Account Recovery</span>
+        <h1>Set a new password</h1>
+        <p class="subtitle">Enter a new password for your SolarMatch account.</p>
+
+        <div class="field">
+          <label for="password">New password *</label>
+          <input type="password" id="password" placeholder="At least 8 characters" autocomplete="new-password" />
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm new password *</label>
+          <input type="password" id="confirmPassword" placeholder="Re-enter password" autocomplete="new-password" />
+        </div>
+
+        <p class="form-error hidden" id="resetError"></p>
+        <p class="form-ok hidden" id="resetOk"></p>
+
+        <button type="submit" class="btn-primary full" id="resetBtn">Reset Password →</button>
+        <p class="back-row"><a href="/customer-login/customer-login.html">← Back to sign in</a></p>
+      </form>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
